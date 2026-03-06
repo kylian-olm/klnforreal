@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLIN CAR - Location de voitures de luxe</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <div class="logo-container">
+                    <span class="logo-main">KLN <span class="text-purple">CAR</span></span>
+                    <span class="logo-sub">-CAR RENTAL-</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/html/voitures.html">Voitures</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/html/contact.html">Contacts</a>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="/html/connexion.html" class="btn btn-outline-purple">Connexion</a>
+                    <a href="/html/Inscription.html" class="btn btn-purple">Inscription</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <div class="hero-logo">
+                    <h1 class="display-1 fw-bold">KLN <span class="text-purple">CAR</span></h1>
+                    <p class="lead mb-4">-CAR RENTAL-</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="/html/voitures.html" class="btn btn-purple btn-lg">Découvrir nos voitures</a>
+                    <a href="#" class="btn btn-outline-purple btn-lg">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-overlay"></div>
+</section>
+
+
+<section class="intro-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">Location de voitures <span class="text-purple">haut de gamme</span></h2>
+                <p class="lead">Découvrez notre sélection exclusive de véhicules sportifs et de luxe.</p>
+                <p>Avec KLIN CAR, vivez une expérience de conduite unique au volant des modèles les plus prestigieux. Que ce soit pour un événement spécial ou pour le plaisir, nous avons la voiture parfaite pour vous.</p>
+                <div class="features mt-4">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle text-purple"></i>
+                        <span>Véhicules récents et entretenus</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle text-purple"></i>
+                        <span>Assurance tous risques incluse</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle text-purple"></i>
+                        <span>Livraison à domicile</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="../images/urus.webp" alt="Voiture de luxe" class="img-fluid rounded-4 shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Carousel Section -->
+<section id="cars" class="cars-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Nos <span class="text-purple">Véhicules</span></h2>
+            <p class="lead">Sélectionnez la voiture de vos rêves</p>
+        </div>
+
+        <div id="carCarsousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carCarsousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Audi RS3"></button>
+                <button type="button" data-bs-target="#carCarsousel" data-bs-slide-to="1" aria-label="BMW M4"></button>
+                <button type="button" data-bs-target="#carCarsousel" data-bs-slide-to="2" aria-label="Mercedes AMG"></button>
+            </div>
+            
+            <div class="carousel-inner rounded-4">
+                <div class="carousel-item active">
+                    <img src="../images/RS3.jpeg" class="d-block w-100" alt="Audi RS3">
+                    <div class="carousel-caption">
+                        <h3>Audi RS3</h3>
+                        <p class="mb-2">400 ch • 0-100 km/h en 3.8s • 280 km/h</p>
+                        <p class="display-6 text-purple mb-3">À partir de 432€/jour</p>
+                        <a href="/html/detail2.html" class="btn btn-purple">Voir détails <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../images/bmw4.jpg" class="d-block w-100" alt="BMW M4">
+                    <div class="carousel-caption">
+                        <h3>BMW M4</h3>
+                        <p class="mb-2">510 ch • 0-100 km/h en 3.5s • 290 km/h</p>
+                        <p class="display-6 text-purple mb-3">À partir de 728€/jour</p>
+                        <a href="#" class="btn btn-purple">Voir détails <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../images/spyder" class="d-block w-100" alt="Mercedes AMG">
+                    <div class="carousel-caption">
+                        <h3>Porsche Spyder 918</h3>
+                        <p class="mb-2">887 ch • 0-100 km/h en 3.2s • 320 km/h</p>
+                        <p class="display-6 text-purple mb-3">À partir de 1500€/jour</p>
+                        <a href="/html/detail.html" class="btn btn-purple">Voir détails <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#carCarsousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Précédent</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carCarsousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Suivant</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Nos <span class="text-purple">Services</span></h2>
+            <p class="lead">Une expérience de location sur mesure</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Assurance complète</h3>
+                    <p>Tous nos véhicules sont couverts par une assurance tous risques sans franchise.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Disponibilité 24/7</h3>
+                    <p>Notre service client est disponible 7 jours sur 7 pour répondre à vos besoins.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Livraison gratuite</h3>
+                    <p>Nous livrons votre véhicule à l'adresse de votre choix, sans frais supplémentaires.</p>
+                </div>
+            </div>
+             <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h4>Plein d'essence</h4>
+                    <p>Nous assurons le plein d'essesnce a la location du véhicule</p>
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="footer-logo">
+                    <h3>KLN <span class="text-purple">CAR</span></h3>
+                    <p class="footer-subtitle">-CAR RENTAL-</p>
+                </div>
+                <p>Votre partenaire de confiance pour la location de voitures de luxe et sportives à Paris et dans toute la France.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h4>Liens rapides</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Nos voitures</a></li>
+                    <li><a href="#">Tarifs</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Contact</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt text-purple"></i> 123 Avenue des Champs-Élysées, 75008 Paris</li>
+                    <li><i class="fas fa-phone text-purple"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope text-purple"></i> contact@klincar.fr</li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Horaires</h4>
+                <ul class="footer-hours">
+                    <li><span>Lundi - Vendredi:</span> 9h00 - 19h00</li>
+                    <li><span>Samedi:</span> 10h00 - 18h00</li>
+                    <li><span>Dimanche:</span> Fermé</li>
+                </ul>
+                <div class="newsletter mt-3">
+                    <p>Inscrivez-vous à notre newsletter</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Votre email">
+                        <button class="btn btn-purple" type="button">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 KLN CAR - Tous droits réservés</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">CGV</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+AJOUTER UNE PAGES AVEC DE NOUVEAUX ELEMENTS 
+GERER LES SM COL MD ETC 
+METTRE SUR GITUB 
+CLASSEZ LES DOSSIER (DOSSIER CSS ENSEBMVLE PAREIL JS HTML )
