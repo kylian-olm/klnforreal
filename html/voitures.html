@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KLIN CAR - Notre Flotte de luxe</title>
+    <title>KLN CAR - Notre Flotte de luxe</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -40,7 +40,7 @@
                 </ul>
                 <div class="d-flex gap-2">
                     <a href="connexion.html" class="btn btn-outline-purple rounded-pill px-4">Connexion</a>
-                    <a href="Inscription.html" class="btn btn-purple rounded-pill px-4">Inscription</a>
+                    <a href="inscription.html" class="btn btn-purple rounded-pill px-4">Inscription</a>
                 </div>
             </div>
         </div>
@@ -79,8 +79,8 @@
         <div class="row g-3">
             <div class="col-lg-3 col-md-6">
                 <label class="form-label text-white"><i class="bi bi-car-front me-2 text-purple"></i>Marque</label>
-                <select class="form-select bg-dark text-white border-purple">
-                    <option selected>Toutes les marques</option>
+                <select class="form-select bg-dark text-white border-purple" id="brandFilter" aria-label="Marque">
+                    <option value="" selected>Toutes les marques</option>
                     <option>Audi</option>
                     <option>BMW</option>
                     <option>Mercedes</option>
@@ -91,8 +91,8 @@
             </div>
             <div class="col-lg-3 col-md-6">
                 <label class="form-label text-white"><i class="bi bi-tag me-2 text-purple"></i>Catégorie</label>
-                <select class="form-select bg-dark text-white border-purple">
-                    <option selected>Toutes les catégories</option>
+                <select class="form-select bg-dark text-white border-purple" id="categoryFilter" aria-label="Catégorie">
+                    <option value="" selected>Toutes les catégories</option>
                     <option>Sportive</option>
                     <option>Luxe</option>
                     <option>SUV</option>
@@ -101,15 +101,15 @@
             </div>
             <div class="col-lg-4 col-md-6">
                 <label class="form-label text-white"><i class="bi bi-currency-euro me-2 text-purple"></i>Prix max/jour</label>
-                <input type="range" class="form-range" min="100" max="1000" step="50" id="priceRange">
+                <input type="range" class="form-range" min="100" max="1000" step="50" id="priceRange" value="1000" aria-label="Prix maximum par jour">
                 <div class="d-flex justify-content-between text-white">
                     <span>100€</span>
-                    <span class="text-purple fw-bold" id="priceValue">500€</span>
+                    <span class="text-purple fw-bold" id="priceValue">1000€</span>
                     <span>1000€</span>
                 </div>
             </div>
             <div class="col-lg-2 col-md-6 d-flex align-items-end">
-                <button class="btn btn-purple w-100">
+                <button class="btn btn-purple w-100" id="filterBtn">
                     <i class="bi bi-search me-2"></i>Filtrer
                 </button>
             </div>
@@ -124,7 +124,7 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h2 class="text-white h3 mb-0">Notre <span class="text-purple">Sélection</span></h2>
-                <small class="text-secondary"><span class="text-purple">12</span> véhicules disponibles</small>
+                <small class="text-secondary"><span class="text-purple" id="carCount">6</span> véhicules disponibles</small>
             </div>
             <div class="btn-group" role="group">
                 <button class="btn btn-outline-purple active" id="gridView">
@@ -137,9 +137,14 @@
         </div>
 
         <!-- Row des cartes -->
+        <p class="text-secondary text-center py-5 d-none" id="noResult">
+            <i class="bi bi-emoji-frown text-purple fs-2 d-block mb-2"></i>
+            Aucun véhicule ne correspond à vos critères.
+            <button class="btn btn-outline-purple btn-sm ms-2" id="resetFilters">Réinitialiser</button>
+        </p>
         <div class="row g-4" id="carsContainer">
             <!-- Audi RS7 -->
-            <div class="col-lg-4 col-md-6 car-item">
+            <div class="col-lg-4 col-md-6 car-item" data-brand="Audi" data-category="Luxe" data-price="220">
                 <div class="card bg-dark text-white border-purple h-100">
                     <div class="position-relative">
                         <span class="position-absolute top-0 start-0 bg-purple text-white px-3 py-1 rounded-end mt-3">Nouveauté</span>
@@ -176,7 +181,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-purple">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-purple flex-grow-1">Réserver</button>
+                            <a href="contact.html" class="btn btn-purple flex-grow-1">Réserver</a>
                             <button class="btn btn-outline-purple">
                                 <i class="bi bi-heart"></i>
                             </button>
@@ -186,7 +191,7 @@
             </div>
 
             <!-- BMW M5 -->
-            <div class="col-lg-4 col-md-6 car-item">
+            <div class="col-lg-4 col-md-6 car-item" data-brand="BMW" data-category="Sportive" data-price="250">
                 <div class="card bg-dark text-white border-purple h-100">
                     <div class="position-relative">
                         <span class="position-absolute top-0 start-0 bg-purple text-white px-3 py-1 rounded-end mt-3">Populaire</span>
@@ -223,7 +228,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-purple">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-purple flex-grow-1">Réserver</button>
+                            <a href="contact.html" class="btn btn-purple flex-grow-1">Réserver</a>
                             <button class="btn btn-outline-purple">
                                 <i class="bi bi-heart"></i>
                             </button>
@@ -233,7 +238,7 @@
             </div>
 
             <!-- Mercedes AMG GT -->
-            <div class="col-lg-4 col-md-6 car-item">
+            <div class="col-lg-4 col-md-6 car-item" data-brand="Mercedes" data-category="Luxe" data-price="280">
                 <div class="card bg-dark text-white border-purple h-100">
                     <div class="position-relative">
                         <span class="position-absolute top-0 start-0 bg-purple text-white px-3 py-1 rounded-end mt-3">Luxe</span>
@@ -270,7 +275,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-purple">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-purple flex-grow-1">Réserver</button>
+                            <a href="contact.html" class="btn btn-purple flex-grow-1">Réserver</a>
                             <button class="btn btn-outline-purple">
                                 <i class="bi bi-heart"></i>
                             </button>
@@ -280,7 +285,7 @@
             </div>
 
             <!-- Porsche 911 -->
-            <div class="col-lg-4 col-md-6 car-item">
+            <div class="col-lg-4 col-md-6 car-item" data-brand="Porsche" data-category="Sportive" data-price="350">
                 <div class="card bg-dark text-white border-purple h-100">
                     <div class="position-relative">
                         <span class="position-absolute top-0 start-0 bg-purple text-white px-3 py-1 rounded-end mt-3">Exclusif</span>
@@ -317,7 +322,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-purple">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-purple flex-grow-1">Réserver</button>
+                            <a href="contact.html" class="btn btn-purple flex-grow-1">Réserver</a>
                             <button class="btn btn-outline-purple">
                                 <i class="bi bi-heart"></i>
                             </button>
@@ -327,7 +332,7 @@
             </div>
 
             <!-- Lamborghini Huracan -->
-            <div class="col-lg-4 col-md-6 car-item">
+            <div class="col-lg-4 col-md-6 car-item" data-brand="Lamborghini" data-category="Sportive" data-price="550">
                 <div class="card bg-dark text-white border-purple h-100">
                     <div class="position-relative">
                         <span class="position-absolute top-0 start-0 bg-purple text-white px-3 py-1 rounded-end mt-3">Supercar</span>
@@ -364,7 +369,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-purple">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-purple flex-grow-1">Réserver</button>
+                            <a href="contact.html" class="btn btn-purple flex-grow-1">Réserver</a>
                             <button class="btn btn-outline-purple">
                                 <i class="bi bi-heart"></i>
                             </button>
@@ -374,7 +379,7 @@
             </div>
 
             <!-- Ferrari F8 -->
-            <div class="col-lg-4 col-md-6 car-item">
+            <div class="col-lg-4 col-md-6 car-item" data-brand="Porsche" data-category="Cabriolet" data-price="600">
                 <div class="card bg-dark text-white border-purple h-100">
                     <div class="position-relative">
                         <span class="position-absolute top-0 start-0 bg-purple text-white px-3 py-1 rounded-end mt-3">Iconique</span>
@@ -411,7 +416,7 @@
                     </div>
                     <div class="card-footer bg-transparent border-purple">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-purple flex-grow-1">Réserver</button>
+                            <a href="contact.html" class="btn btn-purple flex-grow-1">Réserver</a>
                             <button class="btn btn-outline-purple">
                                 <i class="bi bi-heart"></i>
                             </button>
@@ -445,7 +450,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-4 mb-4">
-                <h3 class="fw-bold">KLIN <span class="text-purple">CAR</span></h3>
+                <h3 class="fw-bold">KLN <span class="text-purple">CAR</span></h3>
                 <p class="text-secondary">-CAR RENTAL-</p>
                 <p class="text-secondary">Location de voitures de luxe et sportives à Paris.</p>
                 <div class="d-flex gap-3">
@@ -457,7 +462,7 @@
             <div class="col-lg-2 col-md-6 mb-4">
                 <h5 class="text-purple mb-3">Liens</h5>
                 <ul class="list-unstyled">
-                    <li class="mb-2"><a href="index.html" class="text-secondary text-decoration-none">Accueil</a></li>
+                    <li class="mb-2"><a href="../index.html" class="text-secondary text-decoration-none">Accueil</a></li>
                     <li class="mb-2"><a href="voitures.html" class="text-purple text-decoration-none">Voitures</a></li>
                     <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Contact</a></li>
                 </ul>
@@ -481,7 +486,7 @@
         </div>
         <hr class="border-purple">
         <div class="text-center text-secondary">
-            <small>&copy; 2024 KLIN CAR - Tous droits réservés</small>
+            <small>&copy; 2024 KLN CAR - Tous droits réservés</small>
         </div>
     </div>
 </footer>
@@ -500,6 +505,41 @@
             priceValue.textContent = this.value + '€';
         });
     }
+
+
+    // Filtres : marque, catégorie et prix maximum
+    const brandFilter = document.getElementById('brandFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const carCount = document.getElementById('carCount');
+    const noResult = document.getElementById('noResult');
+
+    function applyFilters() {
+        const brand = brandFilter.value;
+        const category = categoryFilter.value;
+        const maxPrice = Number(priceRange.value);
+        let visible = 0;
+        document.querySelectorAll('.car-item').forEach(car => {
+            const ok = (!brand || car.dataset.brand === brand)
+                && (!category || car.dataset.category === category)
+                && Number(car.dataset.price) <= maxPrice;
+            car.classList.toggle('d-none', !ok);
+            if (ok) visible++;
+        });
+        carCount.textContent = visible;
+        noResult.classList.toggle('d-none', visible > 0);
+    }
+
+    document.getElementById('filterBtn').addEventListener('click', applyFilters);
+    brandFilter.addEventListener('change', applyFilters);
+    categoryFilter.addEventListener('change', applyFilters);
+    priceRange.addEventListener('change', applyFilters);
+    document.getElementById('resetFilters').addEventListener('click', () => {
+        brandFilter.value = '';
+        categoryFilter.value = '';
+        priceRange.value = 1000;
+        priceValue.textContent = '1000€';
+        applyFilters();
+    });
 
     // Vue grille/liste
     document.getElementById('gridView').addEventListener('click', function() {
