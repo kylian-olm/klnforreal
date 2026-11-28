@@ -31,4 +31,4 @@ css/            Styles de chaque page
 images/         Photos des véhicules
 ```
 
-Chaque `git push` sur `main` met le site en ligne automatiquement (branche `gh-pages`, voir `.github/workflows/deploy.yml`).
+Le site est publié avec GitHub Pages depuis la branche `main` : chaque `git push` le met à jour automatiquement.
